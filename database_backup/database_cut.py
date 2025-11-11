@@ -2,14 +2,14 @@ import pandas as pd
 
 # === Step 1: Load dataframe ===
 df = pd.read_csv(
-    "C:/Users/Duy Khoa/OneDrive/Documents/Medalistdle/backend/backup/character_stats_final.csv",
+    "C:/Users/Khoa/OneDrive/Documents/Medalistdle/database_backup/character_stats_final.csv",
     keep_default_na=False
 )
 
 # === Step 2: Define hardcoded thresholds and always-count characters ===
-limit_skater = 8
-limit_coach = 6
-limit_none = 4
+limit_skater = 9
+limit_coach = 7
+limit_none = 5
 # === Step 3: Define characters that are always counted ===
 always_count_characters = [
     "Iruka Okazaki",
@@ -70,7 +70,7 @@ def should_count(row):
     if row["Character"] in always_count_characters:
         return True
     # Otherwise depend on Current skating role and limits
-    role = row["Current skating role"]
+    role = row["Current Skating Role"]
     if role == "Skater":
         return row["non_none_count"] >= limit_skater
     elif role == "Coach":

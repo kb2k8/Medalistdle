@@ -2,8 +2,8 @@ import pandas as pd
 
 # === Step 1: Load both CSV files into DataFrames ===
 # Replace these filenames with your actual CSV file paths
-df1 = pd.read_csv("C:/Users/Duy Khoa/OneDrive/Documents/Medalistdle/backend/backup/character_stats_54.csv",keep_default_na=False)
-df2 = pd.read_csv("C:/Users/Duy Khoa/OneDrive/Documents/Medalistdle/backend/backup/character_stats_fb.csv",keep_default_na=False)
+df1 = pd.read_csv("C:/Users/Khoa/OneDrive/Documents/Medalistdle/database_backup/character_stats_54.csv",keep_default_na=False)
+df2 = pd.read_csv("C:/Users/Khoa/OneDrive/Documents/Medalistdle/database_backup/character_stats_fb.csv",keep_default_na=False)
 
 # === Step 2: Combine them according to your rules ===
 # Rule:

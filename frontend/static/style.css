@@ -99,17 +99,24 @@ p{
     justify-content: center;
     border-radius: 6px;
 }
-#state-text{
+.state-box{
     background-color: rgb(187,247,238);
     border: 4px solid rgb(87,163,201);
     border-radius: 6px;
-    font-weight: 700;
     margin: 20px 0 20px 0;
     box-sizing: border-box;
     width: 80%;
-    padding: 1rem;
+    padding-top: 1rem;
+}
+#state-text{
+    font-weight: 700;
     font-size: 1.1rem;
     text-transform: uppercase;
+}
+#side-note{
+    padding: 1rem;
+    font-size: 0.8rem;
+    text-align: left;
 }
 .game-container{
     width: 100%;

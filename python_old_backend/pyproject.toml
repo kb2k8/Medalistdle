@@ -1,9 +1,0 @@
-[project]
-name = "medalist-backend"
-version = "0.1.0"
-dependencies = [
-  "fastapi",
-  "pydantic"
-]
-[tool.uv]
-python-preference = "only-system"

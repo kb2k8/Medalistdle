@@ -7,11 +7,11 @@ const app = new Hono()
 let answer_idx = 0
 const inori_age = 13
 const compare_columns = new Set([
-  "Highest known jump",
-  "Highest known score",
-  "First appearance",
+  "Highest Known Jump",
+  "Highest Known Score",
+  "First Appearance",
   "Birthday",
-  "Highest known jump combo",
+  "Highest Known Jump Combo",
   "Age"
 ])
 
@@ -23,9 +23,7 @@ const compare_columns = new Set([
  */
 async function readFirstTableDB(db) {
   const tablesRes = await db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;").all()
-
   const tables = (tablesRes?.results || []).map(r => r.name).filter(name => !name.startsWith('_cf_'))
-
   if (!tables.length) return { rows: [], table: null, columns: [] }
 
   const table = tables[0]
@@ -34,7 +32,6 @@ async function readFirstTableDB(db) {
 
   const colsRes = await db.prepare(`PRAGMA table_info("${table}")`).all()
   const columns = (colsRes?.results || []).map(r => r.name)
-
   return { rows, table, columns }
 }
 
@@ -127,6 +124,7 @@ function parseDDMMYYYY_HHMMSS(s) {
 /* --- CORS middleware (same behavior) --- */
 app.use('*', async (c, next) => {
   c.header('Access-Control-Allow-Origin', 'https://medalistdle.netlify.app')
+  // c.header('Access-Control-Allow-Origin', 'http://127.0.0.1:5500')
   c.header('Access-Control-Allow-Credentials', 'true')
   c.header('Access-Control-Allow-Methods', 'GET,POST,OPTIONS')
   c.header('Access-Control-Allow-Headers', 'Content-Type,Authorization')
@@ -140,7 +138,7 @@ app.use('*', async (c, next) => {
 /* map_value (unchanged logic) */
 function map_value(col, value) {
   if (value === 'none') return 0
-  if (col === "Highest known jump") {
+  if (col === "Highest Known Jump") {
     const jump_list = [
       "single toe loop","single salchow","single loop","single flip","single lutz","single axel",
       "double toe loop","double salchow","double loop","double flip","double lutz","double axel",
@@ -151,10 +149,10 @@ function map_value(col, value) {
     if (idx >= 0) return idx
     console.warn(`Unknown value ${value}`)
     return 0
-  } else if (col === "Highest known score") {
+  } else if (col === "Highest Known Score") {
     const num = Number(value)
     return Number.isNaN(num) ? 0 : num
-  } else if (col === "First appearance") {
+  } else if (col === "First Appearance") {
     let i = value.length
     while (i > 0 && /\d/.test(value[i-1])) i--
     if (i === value.length) {
@@ -167,7 +165,7 @@ function map_value(col, value) {
     const [day, month] = value.split('/').map(Number)
     const encoded = (month || 0) + ((day || 0) / 100)
     return encoded
-  } else if (col === "Highest known jump combo") {
+  } else if (col === "Highest Known Jump Combo") {
     const jump_list = {
       "eu": 0.5,"1t": 0.4,"1s": 0.4,"1lo": 0.5,"1f": 0.5,"1lz": 0.6,"1a": 1.1,
       "2t": 1.3,"2s": 1.3,"2lo": 1.7,"2f": 1.8,"2lz": 2.1,"2a": 3.3,
@@ -192,15 +190,24 @@ function map_value(col, value) {
 async function loadCharacterDb(d1binding) {
   const { rows: characterRows, columns: characterColumns } = await readFirstTableDB(d1binding)
   let character_db = characterRows.map(r => ({ ...r })) // shallow copy
-
   // rename "Age relative to Inori" => "Age" when present
-  if (characterColumns.includes("Age relative to Inori")) {
+  if (characterColumns.includes("Age Relative To Inori")) {
+    const ageColIndex = characterColumns.indexOf("Age Relative To Inori");
+    characterColumns[ageColIndex] = "Age"; // rename column in place
+
     character_db = character_db.map(r => {
-      r["Age"] = r["Age relative to Inori"]
-      delete r["Age relative to Inori"]
-      return r
-    })
+      const newRow = {};
+      characterColumns.forEach(col => {
+        if (col === "Age") {
+          newRow[col] = r["Age Relative To Inori"];
+        } else {
+          newRow[col] = r[col];
+        }
+      });
+      return newRow;
+    });
   }
+
 
   // apply change_age (add inori_age)
   character_db = character_db.map(r => {
@@ -336,7 +343,6 @@ app.post('/guess', async (c) => {
 
     // load character database fresh from D1
     const { character_db, character_db_lower } = await loadCharacterDb(c.env.CHARACTER_STATS_DB)
-
     // load answer index from day DB
     const { rows: dayRows } = await readFirstTableDB(c.env.DAY_DATA_DB)
     if (!dayRows.length) return c.json({ result: 'invalid', error: 'no day row' })
