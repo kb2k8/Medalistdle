@@ -126,7 +126,7 @@ function parseDDMMYYYY_HHMMSS(s) {
 
 /* --- CORS middleware (same behavior) --- */
 app.use('*', async (c, next) => {
-  c.header('Access-Control-Allow-Origin', 'http://127.0.0.1:5500')
+  c.header('Access-Control-Allow-Origin', 'https://medalistdle.netlify.app')
   c.header('Access-Control-Allow-Credentials', 'true')
   c.header('Access-Control-Allow-Methods', 'GET,POST,OPTIONS')
   c.header('Access-Control-Allow-Headers', 'Content-Type,Authorization')
