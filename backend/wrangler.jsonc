@@ -1,0 +1,43 @@
+{
+  // "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "medalist-backend",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-10",
+  "d1_databases": [
+    {
+      "binding": "CHARACTER_STATS_DB",
+      "database_name": "character_stats",
+      "database_id": "291cc543-802a-431a-a649-ae9f75a574db"
+    },
+    {
+      "binding": "DAY_DATA_DB",
+      "database_name": "day_data",
+      "database_id": "aa123ce7-47a3-452c-a4fc-8a97e2593bd1"
+    }
+  ]
+  // "compatibility_flags": [
+  //   "nodejs_compat"
+  // ]
+  // "vars": {
+  //   "MY_VAR": "my-variable"
+  // },
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "MY_KV_NAMESPACE",
+  //     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  //   }
+  // ],
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MY_BUCKET",
+  //     "bucket_name": "my-bucket"
+  //   }
+  // ],
+  // "ai": {
+  //   "binding": "AI"
+  // },
+  // "observability": {
+  //   "enabled": true,
+  //   "head_sampling_rate": 1
+  // }
+}

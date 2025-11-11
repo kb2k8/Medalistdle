@@ -1,0 +1,7 @@
+PRAGMA foreign_keys=OFF;
+CREATE TABLE IF NOT EXISTS "my_table" (
+"time" TEXT,
+  "data" INTEGER
+);
+INSERT INTO my_table VALUES('09-11-2025 16:57:11',35);
+INSERT INTO my_table VALUES('09-11-2025 17:01:01',1);

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medalistdle</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="flex-center">
+    <noscript>
+        <div style="color: red; text-align: center;">
+            ⚠️ This site requires JavaScript to function properly. Please enable it in your browser settings.
+        </div>
+    </noscript>
+    <div class="game-container flex-center">
+        <p id="state-text">
+            Guess Today's Medalist Character!
+        </p>
+        <div id="guess-input-container">
+            <form id="guess">
+                <input id="guess-input" name="guess-input" pattern="[A-Za-z ]+" title="English letters only" placeholder="Enter character name (English letters only)" required>
+                <button type="submit" class="submit-button">
+                    <img src="/static/images/send-icon.png" class="send-icon">
+                </button>
+            </form>
+        </div>
+        <div id="guess-candidate-container" class="flex-center">
+            
+        </div>
+    </div>
+    <div id="guess-output-container">
+
+    </div>
+    <template id="win-template">
+        <div class="win-box">
+            <p class="win-title">You Win!</p>
+            <div class="win-character">
+                <img src="/static/images/Inori_Yuitsuka.webp" class="character-image" id="win-image">
+                <p>
+                    You guessed <br> 
+                    <span id="win-name">Inori Yuitsuka</span>
+                </p>
+            </div>
+            <p>
+                You are the <span id="win-order">1st</span> to have found today's character.
+            </p>
+            <p>
+                Number of guesses: <span id="win-count">1</span>
+            </p>
+        </div>
+    </template>
+    <div class="info-box">
+        <p class="info-title">How to play</p>
+        <div class="info-content">
+            <p class="info-header">General information</p>
+            <p>
+                Find a hidden character from a manga named "Medalist" through guesses! <br>
+                The character will change every 24 hours. In particular, it will change every midnight according to Vietnam time (UTC+7). <br>
+                All information in the website except for birthdays and ages are only taken from Scores 1-54 and Volumes 1-12 of the manga "Medalist". <br>
+                For birthdays and ages, the Medalist Official Fanbook is also used as a source of info.
+            </p>
+            <p class="info-header">Making a guess</p>
+            <p>
+                In order to make a guess, simply type in the name of a character and their properties will be revealed. <br>
+                For each property, the tiles will display information to show how close your guess was to the hidden character. <br>
+                If the color of a tile is <span class="green-text">Green</span>, the property matches that of the hidden character. <br>
+                If the color of a tile is <span class="red-text">Red</span>, the property doesn't match that of the hidden character. <br>
+                For certain properties, arrows ⬇️ ⬆️ will also appear to indicate whether the property is above or below that of the hidden character. <br>
+            </p>
+            <p class="info-header">Properties</p>
+            <p>Below are the details of each property:</p>
+            <p class="info-property">Character</p>
+            <p>
+                The character's name. <br>
+                Possible values: Inori Yuitsuka, Hikaru Kamisaki, ...
+            </p>
+            <p class="info-property">Current club</p>
+            <p>
+                The character's current club. <br>
+                If the character is currently not in a club or their current club is unknown, it will display None. <br>
+                Possible values: Lux Higashiyama FSC, Starfox FSC, ...
+            </p>
+            <p class="info-property">Current skating role</p>
+            <p>
+                The character's current skating role. <br>
+                If the character is not currently a skater nor a coach, it will display None. <br>
+                Possible values: Skater, Coach.
+            </p>
+            <p class="info-property">Highest known jump</p>
+            <p>
+                The character's highest-scoring jump ever landed in base value. <br>
+                Combination jumps are not counted for this property. <br>
+                As long as the character has landed a named jump before, it will be counted.<br>
+                If the character hasn't performed a named jump, it will display None and be treated as the lowest jump.<br>
+                Possible values: Quadruple Salchow, Quadruple Lutz, ...
+            </p>
+            <p class="info-property">Highest known score</p>
+            <p>
+                The character's highest score in a figure skating performance. <br>
+                If the character doesn't have a known score, it will display None. <br>
+                Combined scores (Short Program + Free Skate) are not counted for this property. <br>
+                Possible values: 109.88, 156.54, ...
+            </p>
+            <p class="info-property">Gender</p>
+            <p>
+                The character's gender. <br>
+                Possible values: Male, Female.
+            </p>
+            <p class="info-property">First appearance</p>
+            <p>
+                The character's first appearance. <br>
+                For the sake of clarity, only appearances in Scores will be counted for this property (Short Programs, Volume Extras,... are not counted). <br>
+                Possible values: Score 1, Score 2, ...
+            </p>
+            <p class="info-property">Birthday</p>
+            <p>
+                The character's birthday. <br>
+                If a character doesn't have a known birthday, it will display None and be counted as the lowest birthday. <br>
+                The birthday will be displayed in Day/Month format. <br>
+                Possible values: 16/4, 31/1, ...
+            </p>
+            <p class="info-property">Highest known jump combo</p>
+            <p>
+                The character's highest-scoring combination jump ever landed in base value. <br>
+                As long as the character has landed a named combination jump before, it will be counted. <br>
+                If the character hasn't performed a named combination jump, it will display None and be treated as the lowest combination jump.<br>
+                Possible values: 4S+2T, 4T+3T+2T, ...
+            </p>
+            <p class="info-property">Age</p>
+            <p>
+                The character's current (approximate) age. <br>
+                Note that the ages displayed are not fully accurate and could be a little off. <br>
+                If a character's age isn't known, it will display None and be treated as the lowest age. <br>
+                Possible values: 11, 26, ...
+            </p>
+        </div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

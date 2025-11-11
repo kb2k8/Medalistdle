@@ -1,0 +1,11 @@
+{
+  "name": "hono-sqlite-backend",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.6",
+    "hono": "^4.10.4"
+  }
+}
