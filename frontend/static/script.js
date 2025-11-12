@@ -308,19 +308,27 @@ function updateDisplay() {
 }
 const observer = new MutationObserver(updateDisplay);
 observer.observe(document.querySelector("#guess-candidate-container"), { childList: true, subtree: true, characterData: true });
-async function scheduleMidnightRefreshVietnam() {
-  // Fetch current Vietnam time from a world clock API
-  const response = await fetch("https://worldtimeapi.org/api/timezone/Asia/Ho_Chi_Minh");
-  const data = await response.json();
+function getVietnamNow() {
+  const now = new Date();
 
-  // Current UTC time from the API
-  const utcNow = new Date(data.utc_datetime);
+  // Vietnam is always UTC+7 (in minutes)
+  const VIETNAM_OFFSET_MINUTES = 7 * 60;
 
-  // Vietnam offset (in minutes)
-  const vietnamOffsetMinutes = data.raw_offset / 60; // or data.utc_offset "+07:00"
-  const vietnamNow = new Date(utcNow.getTime() + vietnamOffsetMinutes * 60 * 1000);
+  // local timezone offset in minutes (note: getTimezoneOffset() is negative for UTC+)
+  const localOffsetMinutes = now.getTimezoneOffset(); // e.g. in Vietnam -> -420
 
-  // Next midnight in Vietnam time
+  // difference between Vietnam and local (minutes)
+  const diffMinutes = VIETNAM_OFFSET_MINUTES + localOffsetMinutes;
+  const diffMs = diffMinutes * 60 * 1000;
+
+  // "Vietnam time now" according to the system clock
+  return new Date(now.getTime() + diffMs);
+}
+
+function scheduleMidnightRefreshVietnam() {
+  const vietnamNow = getVietnamNow();
+
+  // Next midnight in Vietnam local date
   const nextMidnightVietnam = new Date(
     vietnamNow.getFullYear(),
     vietnamNow.getMonth(),
@@ -328,17 +336,20 @@ async function scheduleMidnightRefreshVietnam() {
     0, 0, 0, 0
   );
 
-  // Compute milliseconds until next Vietnam midnight
-  const msUntilMidnight = nextMidnightVietnam - vietnamNow + 1000;
+  // milliseconds until midnight (Vietnam time)
+  const msUntilMidnight = nextMidnightVietnam.getTime() - vietnamNow.getTime();
 
-  console.log(`⏰ Will refresh in ${(msUntilMidnight / 1000 / 60).toFixed(2)} minutes`);
+  console.log('vietnamNow ms:', vietnamNow.getTime());
+  console.log(`Will refresh in ${(msUntilMidnight / 1000 / 60).toFixed(2)} minutes`);
 
   setTimeout(() => {
-    console.log("🎯 Midnight in Vietnam (world time)! Refreshing page...");
+    console.log("🎯 Midnight in Vietnam! Refreshing page...");
     location.reload();
-  }, msUntilMidnight);
+  }, msUntilMidnight + 1000); // +1s buffer
 }
 
 scheduleMidnightRefreshVietnam();
+
+
 
 
