@@ -121,10 +121,18 @@ function parseDDMMYYYY_HHMMSS(s) {
   return date
 }
 
-/* --- CORS middleware (same behavior) --- */
+/* --- CORS middleware (dynamic origin) --- */
 app.use('*', async (c, next) => {
-  c.header('Access-Control-Allow-Origin', 'https://medalistdle.netlify.app')
-  // c.header('Access-Control-Allow-Origin', 'http://127.0.0.1:5500')
+  const origin = c.req.header('Origin')
+  const allowedOrigins = [
+    'https://medalistdle.netlify.app',
+    'http://127.0.0.1:5500'
+  ]
+
+  if (allowedOrigins.includes(origin)) {
+    c.header('Access-Control-Allow-Origin', origin)
+  }
+
   c.header('Access-Control-Allow-Credentials', 'true')
   c.header('Access-Control-Allow-Methods', 'GET,POST,OPTIONS')
   c.header('Access-Control-Allow-Headers', 'Content-Type,Authorization')
@@ -132,8 +140,10 @@ app.use('*', async (c, next) => {
   if (c.req.method === 'OPTIONS') {
     return c.text('', 204)
   }
+
   await next()
 })
+
 
 /* map_value (unchanged logic) */
 function map_value(col, value) {

@@ -6,8 +6,12 @@ let guess_candidates;
 let candidate_index = -1;
 let has_guessed = false;
 let guess_count = 0;
+// Sleep function
+let db_loaded = false;
+let in_focus = false;
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 function update_candidates(guess) {
-    if(has_guessed === true){
+    if(has_guessed === true || db_loaded === false){
         return;
     }
     guess_candidates = characters_name.filter((_, i) =>
@@ -42,17 +46,20 @@ function update_candidates(guess) {
     }
 }
 document.querySelector("#guess-input").addEventListener("input", function() {
+    in_focus = true;
     update_candidates(this.value.toLowerCase());
 });
 document.querySelector("#guess-input").addEventListener("blur", function() {
+    in_focus = false;
     document.querySelector("#guess-candidate-container").innerHTML = "";
     candidate_index = -1;
 });
 document.querySelector("#guess-input").addEventListener("focus", function() {
+    in_focus = true;
     update_candidates(this.value.toLowerCase());
 });
 document.querySelector("#guess-input").addEventListener("keydown", function(event) {
-    if (guess_candidates.length === 0 || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) {
+    if (db_loaded === false || guess_candidates.length === 0 || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) {
         return;
     }
     event.preventDefault();
@@ -124,7 +131,9 @@ document.addEventListener("DOMContentLoaded", async function() {
         p.style.border = "4px solid rgb(87,163,201)";
         container.appendChild(p);
     }
-    document.querySelector("#guess-output-container").appendChild(container);
+    const box = document.querySelector("#guess-output-container");
+    box.innerHTML = "";
+    box.appendChild(container);
     Array.from(container.querySelectorAll("p")).forEach(p => {
         let style = window.getComputedStyle(p);
         let fontSizePx = parseFloat(style.fontSize);
@@ -137,6 +146,10 @@ document.addEventListener("DOMContentLoaded", async function() {
     ro.observe(document.querySelector("#guess-columns"));
     window.addEventListener('resize', updateAlignment);
     updateAlignment();
+    db_loaded = true;
+    if(in_focus === true){
+        update_candidates(document.querySelector("#guess-input").value.toLowerCase());
+    }
 });
 function toOrdinal(n) {
   const s = ["th", "st", "nd", "rd"];
@@ -268,7 +281,7 @@ document.querySelector(".submit-button").addEventListener("mousedown", function(
 });
 document.querySelector("#guess").addEventListener("submit", async function(event) {
     event.preventDefault();
-    if (guess_candidates.length === 0) {
+    if (db_loaded === false || guess_candidates.length === 0) {
         return;
     }
     if (candidate_index === -1) {
