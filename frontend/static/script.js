@@ -103,14 +103,21 @@ function isOverflowing(el) {
 document.addEventListener("DOMContentLoaded", async function() {
     let response;
     try {
-        response = await fetch(`${backendUrl}/start`,{
-            method: "GET",
-            headers: { "Content-Type": "application/json" },
-        });
-        response = await response.json();
+    response = await fetch(`${backendUrl}/start`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+    });
+    response = await response.json();
+    if (response.ms_until_next_day) {
+        const refreshDelay = response.ms_until_next_day + 1000;
+        console.log(`Page will auto-refresh in ${refreshDelay / 1000} seconds.`);
+        setTimeout(() => {
+        window.location.reload();
+        }, refreshDelay);
+    }
     } catch (error) {
-        console.error("Error loading the data:", error);
-        return;
+    console.error("Error loading the data:", error);
+    return;
     }
     characters_name = response.characters_name;
     characters_name_lower = characters_name.map(s => s.toLowerCase());
@@ -308,35 +315,7 @@ function updateDisplay() {
 }
 const observer = new MutationObserver(updateDisplay);
 observer.observe(document.querySelector("#guess-candidate-container"), { childList: true, subtree: true, characterData: true });
-function getVietnamNow() {
-    const now = new Date();
-    const VIETNAM_OFFSET_MINUTES = 7 * 60;
-    const localOffsetMinutes = now.getTimezoneOffset();
-    const diffMinutes = VIETNAM_OFFSET_MINUTES + localOffsetMinutes;
-    const diffMs = diffMinutes * 60 * 1000;
-    return new Date(now.getTime() + diffMs);
-}
 
-function scheduleMidnightRefreshVietnam() {
-    const vietnamNow = getVietnamNow();
-        const nextMidnightVietnam = new Date(
-        vietnamNow.getFullYear(),
-        vietnamNow.getMonth(),
-        vietnamNow.getDate() + 1,
-        0, 0, 0, 0
-    );
-    const msUntilMidnight = nextMidnightVietnam.getTime() - vietnamNow.getTime();
-
-    console.log('vietnamNow ms:', vietnamNow.getTime());
-    console.log(`Will refresh in ${(msUntilMidnight / 1000 / 60).toFixed(2)} minutes`);
-
-    setTimeout(() => {
-        console.log("🎯 Midnight in Vietnam! Refreshing page...");
-        location.reload();
-    }, msUntilMidnight + 1000);
-}
-
-scheduleMidnightRefreshVietnam();
 
 
 

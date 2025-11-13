@@ -263,18 +263,19 @@ app.get('/start', async (c) => {
     const first_time_str = firstRow['time']
     const first_time = parseDDMMYYYY_HHMMSS(first_time_str) // JS Date (UTC adjusted)
     const now = new Date()
-    const firstVT = new Date(first_time.getTime() + 7*60*60*1000)
-    const nowVT = new Date(now.getTime() + 7*60*60*1000)
+    const firstVT = new Date(first_time.getTime() + 7 * 60 * 60 * 1000)
+    const nowVT = new Date(now.getTime() + 7 * 60 * 60 * 1000)
 
-    answer_idx = Number(firstRow['data'] || 0)
-    if (firstVT.getUTCFullYear() !== nowVT.getUTCFullYear() ||
-        firstVT.getUTCMonth() !== nowVT.getUTCMonth() ||
-        firstVT.getUTCDate() !== nowVT.getUTCDate()) {
-
+    let answer_idx = Number(firstRow['data'] || 0)
+    if (
+      firstVT.getUTCFullYear() !== nowVT.getUTCFullYear() ||
+      firstVT.getUTCMonth() !== nowVT.getUTCMonth() ||
+      firstVT.getUTCDate() !== nowVT.getUTCDate()
+    ) {
       answer_idx = Math.floor(Math.random() * character_db.length)
       dayRows[0]['data'] = String(answer_idx)
       // update time to now vietnam time formatted dd-mm-YYYY HH:MM:SS
-      const nowForFormat = new Date(now.getTime() + 7*60*60*1000)
+      const nowForFormat = new Date(now.getTime() + 7 * 60 * 60 * 1000)
       const yyyy = nowForFormat.getUTCFullYear()
       const mm = pad(nowForFormat.getUTCMonth() + 1)
       const dd = pad(nowForFormat.getUTCDate())
@@ -285,15 +286,23 @@ app.get('/start', async (c) => {
       await writeTableDB(dayDb, dayTable, dayRows)
     }
 
+    // --- Calculate milliseconds until next Vietnam midnight ---
+    const nextMidnightVT = new Date(nowVT)
+    nextMidnightVT.setUTCHours(0, 0, 0, 0)
+    nextMidnightVT.setUTCDate(nextMidnightVT.getUTCDate() + 1)
+    const ms_until_next_day = nextMidnightVT - nowVT
+
     return c.json({
       columns: Object.keys(character_db[0] || {}),
-      characters_name: character_db.map(r => r['Character'])
+      characters_name: character_db.map(r => r['Character']),
+      ms_until_next_day
     })
   } catch (e) {
     console.error(e)
     return c.json({ error: e.message }, 500)
   }
 })
+
 
 /* --- /correct route --- */
 app.get('/correct', async (c) => {
