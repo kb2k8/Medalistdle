@@ -14,7 +14,15 @@
       "database_name": "day_data",
       "database_id": "aa123ce7-47a3-452c-a4fc-8a97e2593bd1"
     }
-  ]
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    }
+  }
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ]
