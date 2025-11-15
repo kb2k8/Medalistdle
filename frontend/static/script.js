@@ -1,5 +1,5 @@
-// const backendUrl = "https://medalist-backend.lephamduykhoa.workers.dev";
-const backendUrl = "http://127.0.0.1:8787";
+const backendUrl = "https://medalist-backend.lephamduykhoa.workers.dev";
+// const backendUrl = "http://127.0.0.1:8787";
 let characters_name;
 let characters_name_lower;
 let guess_candidates;
