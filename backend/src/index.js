@@ -382,7 +382,7 @@ app.post('/guess', async (c) => {
     // initial comparison: strict equality (true/false -> 'true'/'false')
     const comparison = Object.keys(character_db_lower[0] || {}).map((col) => (answer_row[col] === guess_row[col]) ? 'true' : 'false')
 
-    // for compare_columns, compute map_value and set 'lower'/'higher'/'true'
+    // for compare_columns, compute map_value and set 'lower'/'higher'/'true'/'unknown'
     const cols = Object.keys(character_db_lower[0] || {})
     for (const col of cols) {
       if (compare_columns.has(col)) {
@@ -391,9 +391,18 @@ app.post('/guess', async (c) => {
         const answer_score = map_value(col, answer_value)
         const guess_score = map_value(col, guess_value)
         const col_idx = cols.indexOf(col)
-        if (answer_score < guess_score) comparison[col_idx] = 'lower'
-        else if (answer_score > guess_score) comparison[col_idx] = 'higher'
-        else comparison[col_idx] = 'true'
+        if (answer_score == guess_score) {
+          comparison[col_idx] = 'true'
+        } 
+        else if (answer_score == 0 || guess_score == 0) {
+          comparison[col_idx] = 'unknown'
+        }
+        else if (answer_score < guess_score) {
+          comparison[col_idx] = 'lower'
+        }
+        else {
+          comparison[col_idx] = 'higher'
+        } 
       }
     }
 
