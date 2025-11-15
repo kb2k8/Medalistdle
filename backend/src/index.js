@@ -260,6 +260,8 @@ app.get('/start', async (c) => {
     }
 
     const firstRow = dayRows[0]
+    const relevant_count = dayRows[2]['data']
+    console.log(relevant_count)
     const first_time_str = firstRow['time']
     const first_time = parseDDMMYYYY_HHMMSS(first_time_str) // JS Date (UTC adjusted)
     const now = new Date()
@@ -272,7 +274,7 @@ app.get('/start', async (c) => {
       firstVT.getUTCMonth() !== nowVT.getUTCMonth() ||
       firstVT.getUTCDate() !== nowVT.getUTCDate()
     ) {
-      answer_idx = Math.floor(Math.random() * character_db.length)
+      answer_idx = Math.floor(Math.random() * relevant_count)
       dayRows[0]['data'] = String(answer_idx)
       // update time to now vietnam time formatted dd-mm-YYYY HH:MM:SS
       const nowForFormat = new Date(now.getTime() + 7 * 60 * 60 * 1000)

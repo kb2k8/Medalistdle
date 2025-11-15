@@ -1,36 +1,6 @@
 Character,Gender,Current Skating Role,Current Club,Highest Known Jump,Highest Known Jump Combo,Highest Known Score,Birthday,Age Relative To Inori,First Appearance,First Arc
 Inori Yuitsuka,Female,Skater,Lux Higashiyama FSC,Quadruple Salchow,4S+2T,109.88,16/4,0,Score 1,Preliminary Arc
-Tsukasa Akeuraji,Male,Coach,Lux Higashiyama FSC,Double Lutz,None,None,4/9,15,Score 1,Preliminary Arc
-Hikaru Kamisaki,Female,Skater,Starfox FSC,Quadruple Lutz,4T+3T+2T,156.54,31/1,0,Score 2,Preliminary Arc
-Rioh Sonidori,Male,Skater,Meikoh Wind FSC,Triple Toe Loop,3T+2T,91.85,20/11,-1,Score 2,Preliminary Arc
-Ryoka Miketa,Female,Skater,Gravity Sakura-Dori FSC,Triple Salchow,3S+2T,11.17,10/8,-3,Score 3,Preliminary Arc
-Sota Inukai,Male,Skater,Lux Higashiyama FSC,None,None,None,25/6,-1,Score 3,Preliminary Arc
-Yuki Uyama,Female,Skater,Lux Higashiyama FSC,Double Axel,None,None,23/5,2,Score 3,Preliminary Arc
-Suzu Kamoto,Female,Skater,Rengecha FSC,Triple Axel,3F+3T+2T,110.55,3/3,-1,Score 7,West Japan Arc
-Ema Yamato,Female,Skater,Rengecha FSC,Triple Lutz,2F+2T,80.01,24/6,-1,Score 7,West Japan Arc
-Seira Shishido,Female,Skater,None,Double Loop,1Lz+2T,23.37,7/5,0,Score 7,West Japan Arc
-Miihi Kurosawa,Female,Skater,Okayama Tina FSC,Double Toe Loop,2T+1T,74.32,10/6,0,Score 7,West Japan Arc
-Ritsuki Koguma,Female,Skater,Okayama Tina FSC,Double Loop,2T+1A,23.28,2/4,-1,Score 7,West Japan Arc
-Kanna Kitora,Female,Skater,Fukuoka Park FSC,Double Toe Loop,1Lz+2T,23.03,23/1,-4,Score 7,West Japan Arc
-Yuna Yagi,Female,Skater,Meikoh Wind FSC,Triple Lutz,3Lz+3Lo,105.43,26/6,0,Score 16,Chubu Block Arc
-Manaka Roba,Female,Skater,Aisei Ride FSC,Triple Lutz,3T+2T+2Lo,72.62,3/2,0,Score 16,Chubu Block Arc
-Momoga Takeda,Female,Skater,Aisei Ride FSC,None,None,68.37,30/9,1,Score 16,Chubu Block Arc
-Sakina Anaguma,Female,Skater,Takt Toyohashi FSC,Triple Lutz,3T+2T+2Lo,69.98,10/4,-1,Score 16,Chubu Block Arc
-Main Kobuta,Female,Skater,Meijo Crown FSC,Triple Lutz,None,81.02,3/3,0,Score 16,Chubu Block Arc
-Sana Niwatori,Female,Skater,Meijo Crown FSC,Triple Salchow,3S+2Lo,63.26,1/9,0,Score 16,Chubu Block Arc
-Hina Niwatori,Female,Skater,Meijo Crown FSC,None,None,50.12,1/9,0,Score 16,Chubu Block Arc
-Kurumi Risu,Female,Skater,Nagakute Flower FSC,Triple Salchow,2A+2T+2Lo,62.43,20/7,0,Score 16,Chubu Block Arc
-Yotsuha Ushikawa,Female,Skater,Meikoh Wind FSC,Triple Toe Loop,3T+2T,53.77,8/5,0,Score 16,Chubu Block Arc
-Rinna Sarukawa,Female,Skater,Meikoh Wind FSC,Triple Lutz,3Lz+2T,80.07,14/9,1,Score 16,Chubu Block Arc
-Setsuna Ashikaga,Female,Skater,Meijo Crown FSC,Triple Flip,3S+2T+2Lo,67.40,14/12,0,Score 16,Chubu Block Arc
-Honami Kanie,Female,Skater,Ice Tsuruga FSC,None,None,64.00,21/6,-1,Score 16,Chubu Block Arc
-Waka Umitsuki,Female,Skater,Atami SC,None,None,49.86,3/5,-1,Score 16,Chubu Block Arc
-Noto Tonakai,Female,Skater,Kanazawa 21 FSC,None,None,69.02,9/11,1,Score 16,Chubu Block Arc
-Iruka Okazaki,Female,Skater,Aisei Ride FSC,Triple Lutz,3F+3T,73.83,24/8,4,Score 16,Chubu Block Arc
-Miku Ahiru,Female,None,None,Triple Lutz,3F+3T+2Lo,91.10,None,None,Score 26,All-Japans Training Arc
-Ako Koara,Female,Skater,Starfox FSC,Triple Axel,None,110.40,None,0,Score 27,All-Japans Training Arc
-Kiyoka Kosuzume,Female,Skater,Yamabiko FSC,Triple Lutz,3Lz+3T,102.44,8/5,-1,Score 27,All-Japans Training Arc
-Ran Ogumo,Female,Skater,Fukuoka Park FSC,Triple Lutz,3Lz+3T+2Lo,102.03,10/8,1,Score 27,All-Japans Training Arc
+Kohaku Shirone,Male,None,None,None,None,None,30/8,9,Score 14,Lux Training Camp Arc
 Dahlia Karasuba,Female,Skater,Okayama Tina FSC,None,None,124.37,None,None,Score 33,Novice All-Japans Arc
 Suzaku Hiyodori,Male,Skater,Starfox FSC,None,None,None,None,1,Score 38,JGP Training Camp Arc
 Jun Yodaka,Male,None,None,Quadruple Lutz,3Lo+3T,None,30/12,24,Score 2,Preliminary Arc
@@ -41,11 +11,11 @@ Yudai Jakuzure,Male,Coach,Rengecha FSC,None,None,None,7/10,17,Score 7,West Japan
 Chokaku Kamegaya,Male,Coach,Rengecha FSC,None,None,None,6/11,36,Score 7,West Japan Arc
 Yutaka Kyoboku,Male,Coach,Okayama Tina FSC,None,None,None,16/9,51,Score 7,West Japan Arc
 Riyo Mejiro,Female,Coach,Okayama Tina FSC,None,None,None,30/11,17,Score 7,West Japan Arc
-Tohta Hotaino,Male,Coach,Fukuoka Park FSC,None,None,None,1/10,22,Score 7,West Japan Arc
+Tsukasa Akeuraji,Male,Coach,Lux Higashiyama FSC,Double Lutz,None,None,4/9,15,Score 1,Preliminary Arc
 Miho Kanayumi,Female,Coach,Fukuoka Park FSC,None,None,None,None,None,Score 7,West Japan Arc
 Kogoro Itachi,Male,Coach,Star Hiroshima FSC,None,None,None,3/1,57,Score 8,West Japan Arc
-Kohaku Shirone,Male,None,None,None,None,None,30/8,9,Score 14,Lux Training Camp Arc
 Shoya Kijita,Male,Coach,Meikoh Wind FSC,None,None,None,None,None,Score 17,Chubu Block Arc
+Kiyoka Kosuzume,Female,Skater,Yamabiko FSC,Triple Lutz,3Lz+3T,102.44,8/5,-1,Score 27,All-Japans Training Arc
 Seiji Gori,Male,Coach,Aisei Ride FSC,None,None,None,None,33,Score 17,Chubu Block Arc
 Kakeru Uobuchi,Male,Coach,None,Quadruple Lutz,None,None,30/11,20,Score 23,All-Japans Training Arc
 Kohei Kamogawa,Male,Coach,Lux Higashiyama FSC,None,None,None,14/1,None,Score 26,All-Japans Training Arc
@@ -59,3 +29,67 @@ Mamoru Sekoma,Male,None,None,None,None,None,28/6,54,Score 1,Preliminary Arc
 Ito Nedefuji,Female,Skater,Rengecha FSC,Triple Lutz,3Lz+3T,101.10,None,None,Score 7,West Japan Arc
 Momoko Kokonoi,Female,Skater,Sendai Square FSC,Triple Salchow,2A+Eu+3S,85.88,None,None,Score 30,Novice All-Japans Arc
 Kino Takaihara,Female,Skater,Fukuoka Park FSC,None,None,None,None,None,Score 33,Novice All-Japans Arc
+Ran Ogumo,Female,Skater,Fukuoka Park FSC,Triple Lutz,3Lz+3T+2Lo,102.03,10/8,1,Score 27,All-Japans Training Arc
+Tohta Hotaino,Male,Coach,Fukuoka Park FSC,None,None,None,1/10,22,Score 7,West Japan Arc
+Ako Koara,Female,Skater,Starfox FSC,Triple Axel,None,110.40,None,0,Score 27,All-Japans Training Arc
+Ritsuki Koguma,Female,Skater,Okayama Tina FSC,Double Loop,2T+1A,23.28,2/4,-1,Score 7,West Japan Arc
+Momoga Takeda,Female,Skater,Aisei Ride FSC,None,None,68.37,30/9,1,Score 16,Chubu Block Arc
+Hikaru Kamisaki,Female,Skater,Starfox FSC,Quadruple Lutz,4T+3T+2T,156.54,31/1,0,Score 2,Preliminary Arc
+Rioh Sonidori,Male,Skater,Meikoh Wind FSC,Triple Toe Loop,3T+2T,91.85,20/11,-1,Score 2,Preliminary Arc
+Manaka Roba,Female,Skater,Aisei Ride FSC,Triple Lutz,3T+2T+2Lo,72.62,3/2,0,Score 16,Chubu Block Arc
+Yuna Yagi,Female,Skater,Meikoh Wind FSC,Triple Lutz,3Lz+3Lo,105.43,26/6,0,Score 16,Chubu Block Arc
+Kanna Kitora,Female,Skater,Fukuoka Park FSC,Double Toe Loop,1Lz+2T,23.03,23/1,-4,Score 7,West Japan Arc
+Miku Ahiru,Female,None,None,Triple Lutz,3F+3T+2Lo,91.10,None,None,Score 26,All-Japans Training Arc
+Main Kobuta,Female,Skater,Meijo Crown FSC,Triple Lutz,None,81.02,3/3,0,Score 16,Chubu Block Arc
+Miihi Kurosawa,Female,Skater,Okayama Tina FSC,Double Toe Loop,2T+1T,74.32,10/6,0,Score 7,West Japan Arc
+Seira Shishido,Female,Skater,None,Double Loop,1Lz+2T,23.37,7/5,0,Score 7,West Japan Arc
+Ema Yamato,Female,Skater,Rengecha FSC,Triple Lutz,2F+2T,80.01,24/6,-1,Score 7,West Japan Arc
+Suzu Kamoto,Female,Skater,Rengecha FSC,Triple Axel,3F+3T+2T,110.55,3/3,-1,Score 7,West Japan Arc
+Yuki Uyama,Female,Skater,Lux Higashiyama FSC,Double Axel,None,None,23/5,2,Score 3,Preliminary Arc
+Sota Inukai,Male,Skater,Lux Higashiyama FSC,None,None,None,25/6,-1,Score 3,Preliminary Arc
+Sakina Anaguma,Female,Skater,Takt Toyohashi FSC,Triple Lutz,3T+2T+2Lo,69.98,10/4,-1,Score 16,Chubu Block Arc
+Ryoka Miketa,Female,Skater,Gravity Sakura-Dori FSC,Triple Salchow,3S+2T,11.17,10/8,-3,Score 3,Preliminary Arc
+Sana Niwatori,Female,Skater,Meijo Crown FSC,Triple Salchow,3S+2Lo,63.26,1/9,0,Score 16,Chubu Block Arc
+Rinna Sarukawa,Female,Skater,Meikoh Wind FSC,Triple Lutz,3Lz+2T,80.07,14/9,1,Score 16,Chubu Block Arc
+Iruka Okazaki,Female,Skater,Aisei Ride FSC,Triple Lutz,3F+3T,73.83,24/8,4,Score 16,Chubu Block Arc
+Noto Tonakai,Female,Skater,Kanazawa 21 FSC,None,None,69.02,9/11,1,Score 16,Chubu Block Arc
+Waka Umitsuki,Female,Skater,Atami SC,None,None,49.86,3/5,-1,Score 16,Chubu Block Arc
+Hina Niwatori,Female,Skater,Meijo Crown FSC,None,None,50.12,1/9,0,Score 16,Chubu Block Arc
+Setsuna Ashikaga,Female,Skater,Meijo Crown FSC,Triple Flip,3S+2T+2Lo,67.40,14/12,0,Score 16,Chubu Block Arc
+Honami Kanie,Female,Skater,Ice Tsuruga FSC,None,None,64.00,21/6,-1,Score 16,Chubu Block Arc
+Yotsuha Ushikawa,Female,Skater,Meikoh Wind FSC,Triple Toe Loop,3T+2T,53.77,8/5,0,Score 16,Chubu Block Arc
+Kurumi Risu,Female,Skater,Nagakute Flower FSC,Triple Salchow,2A+2T+2Lo,62.43,20/7,0,Score 16,Chubu Block Arc
+Gunji Nishimami,Male,Coach,Sendai Square FSC,None,None,None,None,None,Score 29,Novice All-Japans Arc
+Yasuko Gori,Female,None,None,None,None,None,None,None,Score 42,JGP Thailand Arc
+Tamaki Nedefuji,Female,Skater,Rengecha FSC,None,None,None,None,None,Score 7,West Japan Arc
+Mia Ocelot,Female,None,None,None,None,None,None,None,Score 48,Junior All-Japans Arc
+Belinda Bellgamasco,Female,None,None,None,None,None,None,None,Score 48,Junior All-Japans Arc
+Jo Hitaki,Male,Coach,Yamabiko FSC,None,None,None,None,None,Score 27,All-Japans Training Arc
+Robin Chen,Female,Skater,None,None,None,None,None,None,Score 42,JGP Thailand Arc
+Hayato Kamomeda,Male,Skater,Rengecha FSC,None,None,None,None,3,Score 38,JGP Training Camp Arc
+Seishi Imori,Male,Coach,Rengecha FSC,None,None,None,None,None,Score 29,Novice All-Japans Arc
+Hisako Seido,Male,Coach,Arakawa Glow FSC,None,None,None,None,None,Score 29,Novice All-Japans Arc
+Asami Yamori,Female,Coach,Rengecha FSC,None,None,None,None,None,Score 29,Novice All-Japans Arc
+Yui Nedefuji,Male,Skater,Rengecha FSC,None,None,None,None,None,Score 7,West Japan Arc
+Moe Hiraniya,Female,Skater,Starfox FSC,Single Salchow,None,44.52,None,None,Score 27,All-Japans Training Arc
+Himari Semimaru,Female,Skater,None,Triple Lutz,3Lz+3T,None,None,None,Score 15,Lux Training Camp Arc
+Neneko Kurekuma,Female,Skater,Rengecha FSC,None,None,None,None,4,Score 31,Novice All-Japans Arc
+Leonid Sorokin,Male,Coach,None,None,None,None,None,None,Score 26,All-Japans Training Arc
+Hime Sakurai,Female,Skater,Meijo Crown FSC,None,None,None,None,None,Score 4,Preliminary Arc
+Eva F Rodrigues,Female,None,None,None,None,None,None,None,Score 11,Lux Training Camp Arc
+Riina Kojoh,Female,Skater,Meikoh Wind FSC,None,None,None,None,7,Score 16,Chubu Block Arc
+Marika Kurione,Female,Skater,Meijo Crown FSC,None,None,None,None,6,Score 16,Chubu Block Arc
+Ploy Superbund,Female,Skater,None,None,None,None,None,0,Score 42,JGP Thailand Arc
+Shion Sonidori,Female,Skater,None,None,None,None,None,-8,Score 46,Club Transfer Arc
+Kachiichi Hotaino,Male,Coach,Fukuoka Park FSC,None,None,None,None,None,Score 7,West Japan Arc
+Akira Ryugu,Male,Coach,Meijo Crown FSC,None,None,None,None,None,Score 5,Preliminary Arc
+Rintaro Chiwa,Male,Coach,Meijo Crown FSC,None,None,None,None,None,Score 18,Chubu Block Arc
+Arata Hakubi,Male,Coach,Takt Toyohashi FSC,None,None,None,None,None,Score 18,Chubu Block Arc
+Ami Yamane,Female,Coach,Flower Nagakute FSC,None,None,None,None,None,Score 18,Chubu Block Arc
+Masashi Kumanomi,Male,Coach,Atami SC,None,None,None,None,None,Score 18,Chubu Block Arc
+Keigo Arikui,Male,Coach,Kanazawa 21 FSC,None,None,None,None,None,Score 18,Chubu Block Arc
+Atsushi Wani,Male,Coach,Aisei Ride FSC,None,None,None,None,None,Score 18,Chubu Block Arc
+Shou Takamine,Male,Coach,None,None,None,None,None,None,Score 37,JGP Training Camp Arc
+Hironobu Yuitsuka,Male,None,None,None,None,None,None,None,Score 4,Preliminary Arc
+Meiko Kago,Female,None,None,None,None,None,None,None,Score 17,Chubu Block Arc
+Beak Horang,Female,None,None,None,None,None,None,None,Score 48,Junior All-Japans Arc
