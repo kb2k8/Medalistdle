@@ -116,8 +116,8 @@ document.addEventListener("DOMContentLoaded", async function() {
         }, refreshDelay);
     }
     } catch (error) {
-    console.error("Error loading the data:", error);
-    return;
+        console.error("Error loading the data:", error);
+        return;
     }
     characters_name = response.characters_name;
     characters_name_lower = characters_name.map(s => s.toLowerCase());
@@ -163,6 +163,8 @@ function toOrdinal(n) {
   const v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
+let guess_summary = "";
+let guess_characters = "";
 async function correct_guess(guess, guess_img) {
     has_guessed = true;
     let win_container = document.querySelector("#win-template").content.cloneNode(true);
@@ -180,6 +182,11 @@ async function correct_guess(guess, guess_img) {
     win_container.querySelector("#win-name").textContent = guess;
     win_container.querySelector("#win-order").textContent = toOrdinal(response.guess_count);
     win_container.querySelector("#win-count").textContent = `${guess_count}`;
+    guess_summary = "Summary of your guesses:<br>" + guess_summary;
+    guess_characters = "Characters you guessed (from last to first):<br>" + guess_characters;
+    win_container.querySelector("#guess-characters").innerHTML = guess_characters
+    win_container.querySelector("#guess-summary").innerHTML = guess_summary;
+    win_container.querySelector("#guess-date").textContent = `Medalistdle ${response.guess_date}:`
     const target=document.querySelector("#guess-output-container");
     target.parentNode.insertBefore(win_container,target.nextSibling);
     let newElement = document.querySelector("#guess-input-container");
@@ -233,12 +240,15 @@ async function process_guess(guess) {
     img.style.width = `${temp.offsetWidth}px`;
     container.appendChild(img);
     let index = 0;
+    current_summary = "";
+    guess_characters = `<span class="win-text">${guess}</span><br>${guess_characters}`;
     for (const [key, value] of Object.entries(response.character_data)) {
         const p = document.createElement("p");
         p.textContent = value;
         p.className = "guess-box";
         p.style.height = "4rem";
         if (response.guess_comparison[index] === "true") {
+            current_summary += "🟩";
             p.style.backgroundColor="#3da75e";
             p.style.border = "4px solid #24d475";
         }
@@ -247,17 +257,25 @@ async function process_guess(guess) {
             p.style.border = "4px solid #ff3737";
             if(response.guess_comparison[index] === "lower"){
                 p.textContent += " ⬇️";
+                current_summary += "⬇️";
             }
             else if(response.guess_comparison[index] === "higher"){
                 p.textContent += " ⬆️";
+                current_summary += "⬆️";
             }
             else if(response.guess_comparison[index] === "unknown"){
                 p.textContent += " ❌";
+                current_summary += "❌";
+            }
+            else{
+                current_summary += "🟥";
             }
         }
         container.appendChild(p);
         index++;
     }
+    current_summary+="<br>";
+    guess_summary = current_summary + guess_summary;
     const parent = document.querySelector("#guess-output-container");
     const secondChild = parent.children[1];
     if (secondChild) {

@@ -210,6 +210,9 @@ p{
     font-size: 1.4rem;
     font-weight: 700;
 }
+.win-text{
+    font-weight: 700;
+}
 #win-order{
     font-weight: 700;
 }

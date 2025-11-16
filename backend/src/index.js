@@ -261,7 +261,6 @@ app.get('/start', async (c) => {
 
     const firstRow = dayRows[0]
     const relevant_count = dayRows[2]['data']
-    console.log(relevant_count)
     const first_time_str = firstRow['time']
     const first_time = parseDDMMYYYY_HHMMSS(first_time_str) // JS Date (UTC adjusted)
     const now = new Date()
@@ -345,7 +344,10 @@ app.get('/correct', async (c) => {
     dayRows[1]['time'] = `${dd}-${mm}-${yyyy} ${HH}:${MM}:${SS}`
 
     await writeTableDB(dayDb, dayTable, dayRows)
-    return c.json({ guess_count: Number(guess_count) })
+    return c.json({ 
+      guess_count: Number(guess_count),
+      guess_date: `${dd}/${mm}/${yyyy}`
+     })
   } catch (e) {
     console.error(e)
     return c.json({ error: e.message }, 500)
