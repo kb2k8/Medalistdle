@@ -2,10 +2,16 @@
   "name": "hono-sqlite-backend",
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "type-check": "wrangler types && tsc"
   },
   "dependencies": {
-    "@hono/node-server": "^1.19.6",
     "hono": "^4.10.4"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.166.0"
   }
 }

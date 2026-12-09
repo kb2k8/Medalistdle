@@ -1,9 +1,0 @@
-PRAGMA defer_foreign_keys=TRUE;
-DROP TABLE IF EXISTS "my_table";
-CREATE TABLE IF NOT EXISTS "my_table" (
-"time" TEXT,
-  "data" INTEGER
-);
-INSERT INTO "my_table" VALUES('15-11-2025 00:08:48',2);
-INSERT INTO "my_table" VALUES('15-11-2025 19:13:50',12);
-INSERT INTO "my_table" VALUES('15-11-2025 19:02:08',60);
