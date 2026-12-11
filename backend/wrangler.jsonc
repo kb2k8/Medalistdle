@@ -7,7 +7,8 @@
     {
       "binding": "GAME_DATA_DB",
       "database_name": "game_data",
-      "database_id": "dbc78a84-b28a-4912-a3ac-a7bdc317cd5b"
+      "database_id": "dbc78a84-b28a-4912-a3ac-a7bdc317cd5b",
+      "migrations_dir": "migrations/"
     }
   ],
   "observability": {
@@ -17,7 +18,7 @@
       "invocation_logs": true,
       "persist": true
     }
-  }
+  },
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ]
