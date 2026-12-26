@@ -1,0 +1,336 @@
+//const backendUrl = "https://medalist-backend.lephamduykhoa.workers.dev";
+const backendUrl = "http://127.0.0.1:8787";
+let characters_name;
+let characters_name_lower;
+let guess_candidates;
+let candidate_index = -1;
+let has_guessed = false;
+let guess_count = 0;
+// Sleep function
+let db_loaded = false;
+let in_focus = false;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function update_candidates(guess) {
+  if (has_guessed === true || db_loaded === false) {
+    return;
+  }
+  guess_candidates = characters_name.filter((_, i) =>
+    characters_name_lower[i].includes(guess),
+  );
+  const candidate_menu = document.querySelector("#guess-candidate-container");
+  candidate_menu.replaceChildren();
+  candidate_index = -1;
+  if (guess === "") {
+    return;
+  }
+  if (guess_candidates.length === 0) {
+    const p = document.createElement("p");
+    p.textContent = "No character found";
+    p.className = "candidate-list__empty";
+    candidate_menu.appendChild(p);
+  }
+  for (const candidate of guess_candidates) {
+    const candidate_img = candidate.replaceAll(" ", "_");
+    const button = document.createElement("button");
+    const img = document.createElement("img");
+    img.src = `/images/${candidate_img}.webp`;
+    img.className = "character-image candidate-option__image";
+    img.alt = "";
+    button.appendChild(img);
+    const span = document.createElement("span");
+    span.textContent = candidate;
+    button.appendChild(span);
+    button.type = "button";
+    button.className = "candidate-option";
+    button.setAttribute("role", "option");
+    candidate_menu.appendChild(button);
+  }
+}
+document.querySelector("#guess-input").addEventListener("input", function () {
+  in_focus = true;
+  update_candidates(this.value.toLowerCase());
+});
+document.querySelector("#guess-input").addEventListener("blur", function () {
+  in_focus = false;
+  document.querySelector("#guess-candidate-container").replaceChildren();
+  candidate_index = -1;
+});
+document.querySelector("#guess-input").addEventListener("focus", function () {
+  in_focus = true;
+  update_candidates(this.value.toLowerCase());
+});
+document
+  .querySelector("#guess-input")
+  .addEventListener("keydown", function (event) {
+    if (
+      db_loaded === false ||
+      guess_candidates.length === 0 ||
+      (event.key !== "ArrowUp" && event.key !== "ArrowDown")
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const candidate_menu = document.querySelector("#guess-candidate-container");
+    if (candidate_index !== -1) {
+      candidate_menu.children[candidate_index].className = "candidate-option";
+    }
+    if (event.key === "ArrowUp") {
+      if (candidate_index === -1) {
+        candidate_index = guess_candidates.length - 1;
+      } else {
+        candidate_index =
+          (candidate_index - 1 + guess_candidates.length) %
+          guess_candidates.length;
+      }
+    } else if (event.key === "ArrowDown") {
+      if (candidate_index === -1) {
+        candidate_index = 0;
+      } else {
+        candidate_index = (candidate_index + 1) % guess_candidates.length;
+      }
+    }
+    candidate_menu.children[candidate_index].className =
+      "candidate-option candidate-option--active";
+  });
+const updateAlignment = () => {
+  const outer = document.querySelector("#guess-output-container");
+  const content = document.querySelector("#guess-columns");
+  if (content.scrollWidth > outer.clientWidth) {
+    outer.classList.add("guess-results--start");
+  } else {
+    outer.classList.remove("guess-results--start");
+  }
+};
+const MIN_FONT_SIZE_PX = 1;
+const REDUCTION_STEP_PX = 1;
+function isOverflowing(el) {
+  return el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight;
+}
+document.addEventListener("DOMContentLoaded", async function () {
+  let response;
+  try {
+    response = await fetch(`${backendUrl}/start`, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    });
+    response = await response.json();
+    if (response.ms_until_next_day) {
+      const refreshDelay = response.ms_until_next_day + 1000;
+      console.log(`Page will auto-refresh in ${refreshDelay / 1000} seconds.`);
+      setTimeout(() => {
+        window.location.reload();
+      }, refreshDelay);
+    }
+  } catch (error) {
+    console.error("Error loading the data:", error);
+    return;
+  }
+  characters_name = response.characters_name;
+  characters_name_lower = characters_name.map((s) => s.toLowerCase());
+  let container = document.createElement("div");
+  container.className = "guess-grid";
+  container.id = "guess-columns";
+  response.columns.unshift("Image");
+  for (const value of response.columns) {
+    const p = document.createElement("p");
+    p.className = "guess-tile guess-tile--heading";
+    p.textContent = value;
+    container.appendChild(p);
+  }
+  const box = document.querySelector("#guess-output-container");
+  box.replaceChildren();
+  box.appendChild(container);
+  Array.from(container.querySelectorAll("p")).forEach((p) => {
+    let style = window.getComputedStyle(p);
+    let fontSizePx = parseFloat(style.fontSize);
+    while (fontSizePx > MIN_FONT_SIZE_PX && isOverflowing(p)) {
+      fontSizePx -= REDUCTION_STEP_PX;
+      p.style.fontSize = `${fontSizePx}px`;
+    }
+  });
+  const ro = new ResizeObserver(updateAlignment);
+  ro.observe(document.querySelector("#guess-columns"));
+  window.addEventListener("resize", updateAlignment);
+  updateAlignment();
+  db_loaded = true;
+  if (in_focus === true) {
+    update_candidates(
+      document.querySelector("#guess-input").value.toLowerCase(),
+    );
+  }
+});
+function toOrdinal(n) {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+let guess_summary = "";
+let guess_characters = "";
+async function correct_guess(guess, guess_img) {
+  has_guessed = true;
+  let win_container = document
+    .querySelector("#win-template")
+    .content.cloneNode(true);
+  let response;
+  try {
+    response = await fetch(`${backendUrl}/correct`, {
+      method: "GET",
+    });
+    response = await response.json();
+  } catch (error) {
+    console.error("Error loading the data:", error);
+    return;
+  }
+  win_container.querySelector("#win-image").src =
+    `/images/${guess_img}.webp`;
+  win_container.querySelector("#win-image").alt = guess;
+  win_container.querySelector("#win-name").textContent = guess;
+  win_container.querySelector("#win-order").textContent = toOrdinal(
+    response.guess_count,
+  );
+  win_container.querySelector("#win-count").textContent = `${guess_count}`;
+  guess_summary = "Summary of your guesses:<br>" + guess_summary;
+  guess_characters =
+    "Characters you guessed (from last to first):<br>" + guess_characters;
+  win_container.querySelector("#guess-characters").innerHTML = guess_characters;
+  win_container.querySelector("#guess-summary").innerHTML = guess_summary;
+  win_container.querySelector("#guess-date").textContent =
+    `Medalistdle ${response.guess_date}:`;
+  const target = document.querySelector("#guess-output-container");
+  target.parentNode.insertBefore(win_container, target.nextSibling);
+  let newElement = document.querySelector("#guess-input-container");
+  newElement.remove();
+  win_container = document.querySelector(".win-card");
+  setTimeout(() => {
+    win_container.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  }, 1000);
+}
+async function process_guess(guess) {
+  if (has_guessed === true) {
+    return;
+  }
+  document.querySelector("#guess-input").value = "";
+  update_candidates("");
+  let response;
+  try {
+    response = await fetch(`${backendUrl}/guess`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ guess }),
+    });
+    response = await response.json();
+  } catch (error) {
+    console.error("Error processing the guess:", error);
+    return;
+  }
+  guess_count++;
+  const remove_index = characters_name_lower.indexOf(guess.toLowerCase());
+  if (remove_index !== -1) {
+    characters_name_lower.splice(remove_index, 1);
+    characters_name.splice(remove_index, 1);
+  }
+
+  container = document.createElement("div");
+  container.className = "guess-grid";
+  guess_img = guess.replaceAll(" ", "_");
+  const img = document.createElement("img");
+  img.src = `/images/${guess_img}.webp`;
+  img.className = "character-image guess-tile guess-tile--image";
+  img.alt = guess;
+  const temp = document.querySelector(".guess-tile");
+  img.style.width = `${temp.offsetWidth}px`;
+  container.appendChild(img);
+  let index = 0;
+  current_summary = "";
+  guess_characters = `<span class="text-emphasis">${guess}</span><br>${guess_characters}`;
+  for (const [key, value] of Object.entries(response.character_data)) {
+    const p = document.createElement("p");
+    p.textContent = value;
+    p.className = "guess-tile guess-tile--result";
+    if (response.guess_comparison[index] === "true") {
+      current_summary += "🟩";
+      p.classList.add("guess-tile--correct");
+    } else {
+      p.classList.add("guess-tile--incorrect");
+      if (response.guess_comparison[index] === "lower") {
+        p.textContent += " ⬇️";
+        current_summary += "⬇️";
+      } else if (response.guess_comparison[index] === "higher") {
+        p.textContent += " ⬆️";
+        current_summary += "⬆️";
+      } else if (response.guess_comparison[index] === "unknown") {
+        p.textContent += " ❌";
+        current_summary += "❌";
+      } else {
+        current_summary += "🟥";
+      }
+    }
+    container.appendChild(p);
+    index++;
+  }
+  current_summary += "<br>";
+  guess_summary = current_summary + guess_summary;
+  const parent = document.querySelector("#guess-output-container");
+  const secondChild = parent.children[1];
+  if (secondChild) {
+    parent.insertBefore(container, secondChild);
+  } else {
+    parent.appendChild(container);
+  }
+  Array.from(container.querySelectorAll("p")).forEach((p) => {
+    let style = window.getComputedStyle(p);
+    let fontSizePx = parseFloat(style.fontSize);
+    while (fontSizePx > MIN_FONT_SIZE_PX && isOverflowing(p)) {
+      fontSizePx -= REDUCTION_STEP_PX;
+      p.style.fontSize = `${fontSizePx}px`;
+    }
+  });
+  if (response.guess_comparison.every((value) => value === "true")) {
+    await correct_guess(guess, guess_img);
+  }
+}
+document
+  .querySelector("#guess-candidate-container")
+  .addEventListener("mousedown", function (event) {
+    event.preventDefault();
+  });
+document
+  .querySelector("#guess-candidate-container")
+  .addEventListener("click", async function (event) {
+    const button = event.target.closest("button");
+    if (!button || !this.contains(button)) return;
+    await process_guess(button.textContent);
+  });
+document
+  .querySelector(".button--submit")
+  .addEventListener("mousedown", function (event) {
+    event.preventDefault();
+  });
+document
+  .querySelector("#guess")
+  .addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (db_loaded === false || guess_candidates.length === 0) {
+      return;
+    }
+    if (candidate_index === -1) {
+      candidate_index = 0;
+    }
+    await process_guess(guess_candidates[candidate_index]);
+  });
+function updateDisplay() {
+  const el = document.querySelector("#guess-candidate-container");
+  const attach = document.querySelector("#guess");
+  const hasCandidates = el.childElementCount > 0;
+  el.classList.toggle("candidate-list--open", hasCandidates);
+  attach.classList.toggle("guess-form--open", hasCandidates);
+}
+const observer = new MutationObserver(updateDisplay);
+observer.observe(document.querySelector("#guess-candidate-container"), {
+  childList: true,
+  subtree: true,
+  characterData: true,
+});

@@ -1,0 +1,79 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--color-text);
+    font-family: sans-serif;
+    text-align: center;
+    background: url("/images/background.jpg") center / cover no-repeat fixed;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+.page-shell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-image {
+    display: block;
+    background-color: white;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.noscript-message {
+    margin: var(--space-md);
+    color: red;
+}
+
+.text-emphasis {
+    font-weight: 700;
+}
+
+.text-color--correct {
+    color: var(--color-correct);
+}
+
+.text-color--incorrect {
+    color: var(--color-incorrect);
+}
